@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SP Techer's Machine</title>
+
+    <style>
+
+        body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        text-align: center;
+        background:rgb(216, 216, 235);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    h1 {
+        margin-top: 40px 0 20px;
+        color: blueviolet;
+    }
+
+    .container {
+        background-color: rgb(248, 246, 247);
+        padding: 20px;
+        border-radius: 15px;
+        width: 250px;
+        margin: 30px auto;
+        
+    }
+    
+
+    input {
+        width: 85%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 2px solid #e7ace7;
+        outline: none;
+    }
+    
+
+    button {
+        margin-top: 20px;
+        background-color:blueviolet;
+        color: white;
+        border: none;
+        padding: 20px 35px;
+        border-radius: 8px;
+
+    }
+
+    p {
+        font-weight: bold;
+        margin: 10px 0;
+    }
+
+    span {
+        display: block;
+        padding: 8px;
+        border-radius: 8px;
+        margin-top: 5px;
+        background-color: rgb(225, 225, 253);
+    }
+
+
+     
+    </style>
+</head>
+
+<body>
+   
+        <h1>SPTecher's Machine</h1>
+
+        <div class="container">
+          
+          <div> <h3>Digite um número Octal:</h3>
+          <input id="input_octal" type="text" placeholder="Ex: 42"><br>
+          <button onclick="converterOctal()">Converter</button>
+
+          <p>Decimal:<span id="octal1"></span></p>
+          <p>Binário:<span id="octal2"></span></p>
+          <p>Hexadecimal:<span id="octal3"></span></p><br><br>
+          </div>
+
+          <div>
+          <h3>Digite um número Decimal:</h3>
+          <input id="input_decimal" type="text"  placeholder="Ex: 42"><br>
+          <button onclick="converterDecimal()">Converter</button>
+
+          <p>Octal:<span id="dec2"></span></p>
+          <p>Binário:<span id="dec1"></span></p>
+          <p>Hexadecimal:<span id="dec3"></span></p><br><br>
+
+          </div>
+
+          <div>
+           <h3>Digite um número Hexadecimal:</h3>
+           <input id="input_hexa" type="text" placeholder="Ex: 42"><br>
+           <button onclick="converterHexadecimal()">Converter</button>
+
+           <p>Decimal:<span id="hexa1"></span></p>
+           <p>Binário:<span id="hexa2"></span></p>
+           <p>Octal:<span id="hexa3"></span></p><br><br>
+
+           </div>
+
+            <div>
+            <h3>Digite um número Binário:</h3>
+            <input id="input_binario" type="text"placeholder="Ex: 42"><br>
+            <button onclick="converterBinario()">Converter</button>
+
+            <p>Decimal:<span id="bi1"></span></p>
+            <p>Octal:<span id="bi2"></span></p>
+            <p>Hexadecimal:<span id="bi3"></span></p>
+             </div>
+        </div>
+    
+  
+
+    <script>
+         function converterDecimal() {
+         let decimal = Number(input_decimal.value);
+         dec1.innerHTML = decimal.toString(2);
+         dec2.innerHTML = decimal.toString(8);
+         dec3.innerHTML = decimal.toString(16).toUpperCase();
+         }
+
+           function converterBinario() {
+           let binario = parseInt(input_binario.value, 2);
+            bi1.innerHTML = binario;
+            bi2.innerHTML = binario.toString(8);
+            bi3.innerHTML = binario.toString(16).toUpperCase();
+         }
+
+            function converterOctal() {
+            let octal = parseInt(input_octal.value, 8);
+            octal1.innerHTML = octal;
+            octal2.innerHTML = octal.toString(2);
+            octal3.innerHTML = octal.toString(16).toUpperCase();
+         }
+
+            function converterHexadecimal() {
+              let hexadecimal = parseInt(input_hexa.value, 16);
+             hexa1.innerHTML = hexadecimal;
+              hexa2.innerHTML = hexadecimal.toString(2);
+               hexa3.innerHTML = hexadecimal.toString(8);
+        }
+    </script>
+
+
+</body>
+
+</html>
